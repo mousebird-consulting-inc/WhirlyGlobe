@@ -120,7 +120,7 @@ void main()
     pt /= pt.w;
     // Make sure the object is facing the user
     vec4 testNorm = u_mvNormalMatrix * vec4(a_normal,0.0);
-    float dot_res = dot(-pt.xyz,testNorm.xyz);
+    // float dot_res = dot(-pt.xyz,testNorm.xyz);
     // Project the point all the way to screen space
     vec4 screenPt = (u_mvpMatrix * vec4(a_position,1.0));
     screenPt /= screenPt.w;
@@ -129,7 +129,8 @@ void main()
     vec2 rotY = normalize(projRot.xy);
     vec2 rotX = vec2(rotY.y,-rotY.x);
     vec2 screenOffset = (u_activerot ? a_offset.x*rotX + a_offset.y*rotY : a_offset);
-    gl_Position = (dot_res > 0.0 && pt.z <= 0.0) ? vec4(screenPt.xy + vec2(screenOffset.x*u_scale.x,screenOffset.y*u_scale.y),0.0,1.0) : vec4(0.0,0.0,0.0,0.0);
+    // gl_Position = (dot_res > 0.0 && pt.z <= 0.0) ? vec4(screenPt.xy + vec2(screenOffset.x*u_scale.x,screenOffset.y*u_scale.y),0.0,1.0) : vec4(0.0,0.0,0.0,0.0);
+    gl_Position = vec4(screenPt.xy + vec2(screenOffset.x*u_scale.x,screenOffset.y*u_scale.y),0.0,1.0);
 }
 )";
 
