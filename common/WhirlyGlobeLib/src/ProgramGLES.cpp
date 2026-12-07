@@ -161,6 +161,38 @@ bool ProgramGLES::setUniform(StringIdentity nameID,int val)
     return true;
 }
 
+bool ProgramGLES::setUniform(StringIdentity nameID,int val,int index)
+{
+    const std::string name = StringIndexer::getString(nameID) + "[0]";
+    OpenGLESUniform *const uni = findUniform(StringIndexer::getStringID(name));
+    if (!uni)
+    {
+        return false;
+    }
+    switch (uni->type)
+    {
+        case GL_INT:
+        case GL_BOOL:
+        case GL_SAMPLER_2D:
+        case GL_INT_SAMPLER_2D:
+        case GL_UNSIGNED_INT_SAMPLER_2D:
+            glUniform1i((GLint) uni->index+index, val);
+            break;
+        case GL_UNSIGNED_INT:
+            glUniform1ui((GLint)uni->index+index,(GLuint)val);
+            break;
+        default:
+            wkLogLevel(Warn, "Shader uniform type mismatch: %s", StringIndexer::getString(nameID).c_str());
+            return false;
+    }
+    
+    CheckGLError("ProgramGLES::setUniform() glUniform1f");
+    uni->isSet = true;
+    uni->val.iVals[0] = val;
+    
+    return true;
+}
+
 bool ProgramGLES::setUniform(StringIdentity nameID,bool val)
 {
     OpenGLESUniform *const uni = findUniform(nameID);
