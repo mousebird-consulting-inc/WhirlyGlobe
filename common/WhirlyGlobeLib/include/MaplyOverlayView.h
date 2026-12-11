@@ -20,8 +20,7 @@
 
 #import "MaplyView.h"
 
-namespace Maply
-{
+namespace Maply {
 
 /** A view based on an externally-provided transformation.
 
@@ -37,8 +36,7 @@ namespace Maply
       translations of 1 in normalized x, inserted where WhirlyGlobe already
       multiplies offset matrices: view * offset * model.
  */
-class MapOverlayView : public MapView
-{
+class MapOverlayView : public MapView {
 public:
     MapOverlayView(WhirlyKit::CoordSystemDisplayAdapter *);
     MapOverlayView(const MapOverlayView &);
@@ -61,21 +59,25 @@ public:
     Eigen::Matrix4d calcProjectionMatrix(WhirlyKit::Point2f frameBufferSize, float margin) const override;
 
     /// Put together one or more offset matrices to express wrapping
-    void getOffsetMatrices(WhirlyKit::Matrix4dVector &offsetMatrices,
-                           const WhirlyKit::Point2f &frameBufferSize,
+    void getOffsetMatrices(WhirlyKit::Matrix4dVector& offsetMatrices,
+                           const WhirlyKit::Point2f& frameBufferSize,
                            float bufferX) const override;
 
     /// Set the location we're looking from.  Always runs updates
-    void setLoc(const WhirlyKit::Point3d &, bool runUpdates) override;
+    void setLoc(const WhirlyKit::Point3d&, bool runUpdates) override;
 
     /// Set the rotation angle
-    void setRotAngle(double newRotAngle,bool viewUpdates) override;
+    void setRotAngle(double newRotAngle, bool viewUpdates) override;
 
     /** Given a location on the screen and the screen size, figure out where we touched
         the plane.  Returns true if we hit and where.
         Returns false if we didn't, which can only happened if we're turned away.
      */
-    virtual bool pointOnPlaneFromScreen(WhirlyKit::Point2f pt,const Eigen::Matrix4d *transform,const WhirlyKit::Point2f &frameSize,WhirlyKit::Point3d *hit,bool clip) override;
+    virtual bool pointOnPlaneFromScreen(WhirlyKit::Point2f pt,
+                                        const Eigen::Matrix4d* transform,
+                                        const WhirlyKit::Point2f& frameSize,
+                                        WhirlyKit::Point3d* hit,
+                                        bool clip) override;
 
     /** From a world location in 3D, figure the projection to the screen.
         Returns a point within the frame.
@@ -98,7 +100,7 @@ protected:
     double dispUrX;
     double spanX;
 };
-    
+
 typedef std::shared_ptr<MapOverlayView> MapOverlayViewRef;
 
-}
+} // namespace Maply
